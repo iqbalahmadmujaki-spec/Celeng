@@ -1,6 +1,6 @@
-      - name: Pasang kunci
+- name: Pasang kunci
         env:
-          KUNCI: ${{ secrets.KUNCI }}
+ KUNCI: ${{ secrets.KUNCI }}
         run: |
           mkdir -p ~/.android
           echo "$KUNCI" | base64 -d > ~/.android/debug.keystore
