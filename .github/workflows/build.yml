@@ -1,9 +1,3 @@
-- name: Pasang kunci
-        env:
- KUNCI: ${{ secrets.KUNCI }}
-        run: |
-          mkdir -p ~/.android
-          echo "$KUNCI" | base64 -d > ~/.android/debug.keystore
 name: Build APK
 on: [push, workflow_dispatch]
 jobs:
@@ -19,6 +13,12 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.9"
+      - name: Pasang kunci
+        env:
+          KUNCI: ${{ secrets.KUNCI }}
+        run: |
+          mkdir -p ~/.android
+          echo "$KUNCI" | base64 -d > ~/.android/debug.keystore
       - name: Build
         shell: bash
         working-directory: celeng
