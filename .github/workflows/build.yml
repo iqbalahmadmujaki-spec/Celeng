@@ -1,0 +1,26 @@
+name: Build APK
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: unzip -q celeng.zip
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+      - name: Build
+        shell: bash
+        working-directory: celeng
+        run: gradle assembleDebug 2>&1 | tee build.log
+      - name: Tampilkan error
+        if: failure()
+        run: grep -E -A3 '^e:|went wrong' celeng/build.log | head -10 | sed 's/^/::error::/'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: celeng-apk
+          path: celeng/app/build/outputs/apk/debug/app-debug.apk
